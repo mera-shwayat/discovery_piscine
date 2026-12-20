@@ -1,0 +1,17 @@
+# SKILLS.md — Communications
+
+## Persona Combination
+
+**What worked, what conflicted, how Test C compares (3 sentences):**
+(your answer)
+
+**Which instruction the AI prioritized in Test C (1 sentence):**
+(your answer)
+
+## Instruction Hierarchy
+
+**What changed and why hierarchy matters (2 sentences):**
+(your answer)
+
+**Which instruction takes priority in a job posting, and why (1 sentence):**
+(your answer)
