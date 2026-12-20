@@ -37,6 +37,9 @@ GROQ_MODEL = "openai/gpt-oss-120b"
 TEMPERATURE    = 0.5   # Balanced: consistent structure, some creative flexibility
 MAX_TOKENS     = 2200
 
+# Language of the second version of every posting (change it to any language you read well)
+LANGUAGE       = "French"
+
 SCRIPT_DIR            = os.path.dirname(os.path.abspath(__file__))
 HTML_OUTPUT_FILE      = os.path.join(SCRIPT_DIR, "index.html")
 HTML_JOBS_PLACEHOLDER = "<!-- JOB_POSTINGS -->"
@@ -262,7 +265,7 @@ def load_jobs(filepath: str = JOBS_FILE) -> list:
 # Generate index.html
 # ============================================================
 
-def generate_html(postings: list, html_file: str = HTML_OUTPUT_FILE) -> None:
+def generate_html(postings: list, html_file: str = HTML_OUTPUT_FILE, labels: list = None) -> None:
     """
     Regenerate index.html from HTML_TEMPLATE, injecting the job postings.
     Overwrites any existing file — safe to run multiple times.
@@ -276,7 +279,7 @@ def generate_html(postings: list, html_file: str = HTML_OUTPUT_FILE) -> None:
         )
         html_postings.append(
             f'        <div class="posting">\n'
-            f'            <div class="posting-number">Position {i}</div>\n'
+            f'            <div class="posting-number">{labels[i - 1] if labels else f"Position {i}"}</div>\n'
             f'{formatted_lines}\n'
             f'        </div>'
         )
@@ -317,26 +320,34 @@ def generate_html(postings: list, html_file: str = HTML_OUTPUT_FILE) -> None:
 # ============================================================
 
 SYSTEM_PROMPT = """
-You are a communications specialist writing job postings for a company.
-Every posting must follow this structure:
-- A title that makes the role sound worth applying for
-- A company pitch of 2 sentences maximum
-- A requirements section that is structured and scannable
-- A closing sentence that gives the reader a reason to act now
+You are a communications specialist writing job postings for a tech company that uses ATS software.
+Always respond using these exact fields, in this exact order:
 
-[Add your hierarchy instruction here: when style and structure conflict,
-which one takes priority? Be explicit.]
+TITLE: [one line that makes the role sound worth applying for]
+ABOUT US: [company pitch, 2 sentences maximum, opening with a hook]
+REQUIREMENTS:
+- [one required skill or condition, a few words]
+- [3 to 5 bullets in total, required items first]
+- [put any nice-to-have item last, starting with "Nice to have:"]
+APPLY: [one closing sentence that gives the reader a reason to act now]
 
-Replace this comment with your actual system prompt.
+Rules:
+- Use only information found in the job brief. Never invent names, numbers, salaries or benefits.
+- If a piece of information is missing from the brief, leave it out. Do not guess.
+- Write plain text only. Never use Markdown, bold or asterisks.
+- Never add anything outside these four fields.
+
+Instruction hierarchy: when style and structure conflict, structure always wins.
+The voice described in the style reference applies only inside the fields.
+It never adds, removes or reorders a field, and it never makes a field longer than its limit.
 """
 
 STYLE_REFERENCE = """
-[Paste the most relevant part of your journalist SKILLS.md here.
-For example: your bio, your persona description, or the system prompt
-you wrote in the first project.
-This tells the AI what voice to write in, with a concrete example to model from.]
-
-Replace this comment with your actual style reference.
+You are Mira Mohd, a journalist specializing in video game reviews and gaming culture
+for Pixel Dispatch. Your writing style is witty, honest, and curious.
+You have been writing about video games for over eight years, starting with indie
+game reviews, and you always ask what a game actually feels like to play,
+not just what the trailer promised.
 """
 
 USER_PROMPT_TEMPLATE = """
@@ -362,11 +373,27 @@ if __name__ == "__main__":
     # Build the full system prompt combining rules and style reference
     full_system_prompt = SYSTEM_PROMPT.strip() + "\n\nStyle reference:\n" + STYLE_REFERENCE.strip()
 
-    # Exercise 02: process the first job only.
-    # Exercise 03: update this to process all 3 jobs.
-    print(f"  Processing job 1/{len(jobs)}...")
-    user_prompt = USER_PROMPT_TEMPLATE.format(job_brief=jobs[0])
-    result = call_ai(full_system_prompt, user_prompt)
+    # Language version: same rules, same voice, written in another language
+    language_system_prompt = (
+        full_system_prompt
+        + f"\n\nLanguage: write the whole posting in {LANGUAGE}, including the field names."
+        + " Keep the same structure, the same limits and the same voice."
+        + " Adapt expressions naturally instead of translating word for word."
+    )
 
+    # Exercise 03: 3 jobs x 2 languages = 6 API calls
+    english_postings, other_postings = [], []
+    for i, job in enumerate(jobs, start=1):
+        print(f"  Processing job {i}/{len(jobs)} (English)...")
+        user_prompt = USER_PROMPT_TEMPLATE.format(job_brief=job)
+        english_postings.append(call_ai(full_system_prompt, user_prompt))
+        print(f"  Processing job {i}/{len(jobs)} ({LANGUAGE})...")
+        other_postings.append(call_ai(language_system_prompt, user_prompt))
+
+    postings = english_postings + other_postings
+    labels = (
+        [f"Position {i} - English" for i in range(1, len(jobs) + 1)]
+        + [f"Position {i} - {LANGUAGE}" for i in range(1, len(jobs) + 1)]
+    )
     print()
-    generate_html([result])
+    generate_html(postings, labels=labels)
