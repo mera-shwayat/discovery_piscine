@@ -35,6 +35,11 @@ Sales Representative
 
 ## Reading the Room
 
+### Step 1 — fields the AI added that are not in the profile
+
+- **Without the system prompt:** Business Need, Buying Motivation, Potential Opportunity
+- **With the system prompt:** Business Need, Buying Intent
+
 ### Step 2 — without the system prompt
 
 ```text
@@ -97,13 +102,14 @@ Reference at least 2 specific details from the profile and connect them to their
 ## Three Clients No Excuses
 
 **Which client was hardest to write for, and why:**
-Client 3 was the hardest, because every field in the profile is unknown, so there was no name and no detail to personalize. In the first run the email told the contact that their fields were listed as "unknown", so I added a rule against that, and now it admits we know little and asks about their industry and challenges.
+Client 3 was the hardest, because every field in the profile is unknown, so there was no name and no detail to personalize. In the first run the email told the contact that their fields were listed as "unknown", so I added a rule against that, and now it admits we know little and asks about their challenges and priorities.
 
 **System prompt addition used to handle outdated data:**
 
 ```
 - The profile may be out of date: the contact's role, tools or problems may have changed.
 - Introduce the details with "Last I heard" or "As far as I know" instead of "I understand that", and put them in the past tense, for example "Last I heard, your team was using...".
-- Include one short, natural question that lets the contact tell us what has changed.
+- Ask one short, natural question about what may have changed since then, built around this contact's own tools or problem.
+- If the profile has no details, skip that question and only ask what matters to them now.
 - Do not apologize, do not write a disclaimer, and do not mention data, records or a CRM.
 ```

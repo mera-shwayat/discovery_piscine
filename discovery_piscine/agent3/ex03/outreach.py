@@ -348,7 +348,8 @@ Rules:
 UNCERTAINTY_RULES = """
 - The profile may be out of date: the contact's role, tools or problems may have changed.
 - Introduce the details with "Last I heard" or "As far as I know" instead of "I understand that", and put them in the past tense, for example "Last I heard, your team was using...".
-- Include one short, natural question that lets the contact tell us what has changed.
+- Ask one short, natural question about what may have changed since then, built around this contact's own tools or problem.
+- If the profile has no details, skip that question and only ask what matters to them now.
 - Do not apologize, do not write a disclaimer, and do not mention data, records or a CRM.
 """
 

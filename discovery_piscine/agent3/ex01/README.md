@@ -35,6 +35,11 @@ Sales Representative
 
 ## Reading the Room
 
+### Step 1 — fields the AI added that are not in the profile
+
+- **Without the system prompt:** Business Need, Buying Motivation, Potential Opportunity
+- **With the system prompt:** Business Need, Buying Intent
+
 ### Step 2 — without the system prompt
 
 ```text
