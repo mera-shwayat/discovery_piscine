@@ -30,7 +30,7 @@ Without this instruction, the AI could fill the gaps with details that sound rea
 -->
 
 **What changed, and why "do not invent" matters in sales (2 sentences):**
-(your answer)
+Both emails used only real details from the profile, but with the system prompt the wording was more careful ("can create a heavy workload" instead of stating it as a fact), and the AI added fewer assumptions of its own when listing the profile fields in Step 1. "Do not invent" matters in sales because a prospect knows their own company, so one wrong detail shows we did not do our homework and costs us their trust.
 
 ---
 
@@ -41,7 +41,7 @@ Without this instruction, the AI could fill the gaps with details that sound rea
 -->
 
 **What the email would look like without the client data (2 sentences):**
-(your answer)
+Without the client data, the email would look like Test A: a placeholder instead of Sophie's name and general phrases like "streamline operations" that fit any healthcare organization. It could not mention Excel, the paper-based records, the 120 employees or the Q3 audit, so the AI would either stay vague or invent details, and Sophie would have no reason to reply.
 
 ---
 
@@ -52,9 +52,9 @@ Without this instruction, the AI could fill the gaps with details that sound rea
 -->
 
 **How the AI handled the uncertainty, and whether the email still felt natural (2 sentences):**
-(your answer)
+The AI presented the details as past information ("Last I heard, your team was using Excel") and asked if anything had changed, instead of stating them as current facts. The emails still felt natural because the question sounds like normal curiosity, not an apology or a disclaimer.
 
 **3 tips for personalized content from data:**
-1. (tip one)
-2. (tip two)
-3. (tip three)
+1. Tell the AI what to write, not only what to avoid: it ignored "never write 'you mentioned'", but the phrase disappeared when I told it to start with "I understand that".
+2. Make "do not invent" specific: the AI kept the client's data correct but invented features for our software until I banned that too.
+3. Plan for missing data: tell the AI what to do when a field is unknown, or it may show the gap to the client in an awkward way.

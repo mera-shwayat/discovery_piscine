@@ -52,9 +52,9 @@ Without the client data, the email would look like Test A: a placeholder instead
 -->
 
 **How the AI handled the uncertainty, and whether the email still felt natural (2 sentences):**
-(your answer)
+The AI presented the details as past information ("Last I heard, your team was using Excel") and asked if anything had changed, instead of stating them as current facts. The emails still felt natural because the question sounds like normal curiosity, not an apology or a disclaimer.
 
 **3 tips for personalized content from data:**
-1. (tip one)
-2. (tip two)
-3. (tip three)
+1. Tell the AI what to write, not only what to avoid: it ignored "never write 'you mentioned'", but the phrase disappeared when I told it to start with "I understand that".
+2. Make "do not invent" specific: the AI kept the client's data correct but invented features for our software until I banned that too.
+3. Plan for missing data: tell the AI what to do when a field is unknown, or it may show the gap to the client in an awkward way.
