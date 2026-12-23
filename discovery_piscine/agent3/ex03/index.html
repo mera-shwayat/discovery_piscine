@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Outreach Emails</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="header-inner">
+            <p class="publication-label">Sales Outreach</p>
+            <h1 class="publication-name">Prospect Emails</h1>
+            <p class="publication-tagline">Data-driven. Personal. Actually sent.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title">Original version</h2>
+        <div class="emails-list">
+                    <div class="email-card">
+            <div class="email-number">Client 1</div>
+            <p>Sophie,</p>
+            <p>I understand that MediCare Solutions has about 120 employees and currently uses Excel and paper-based patient records.</p>
+            <p>It sounds like the lack of a centralized patient data system is creating a heavy manual workload for your team.</p>
+            <p>I also see that you’re aiming to have a solution in place before your Q3 audit.</p>
+            <p>Would you be open to a short call next week to discuss your current process and how we might help?</p>
+            <p>Mira</p>
+        </div>
+
+        <div class="email-card">
+            <div class="email-number">Client 2</div>
+            <p>Marcus,</p>
+            <p>I understand that BuildRight Construction operates 12 active sites with a team of about 340 employees.</p>
+            <p>I see you’re currently using WhatsApp groups and printed schedules to coordinate work.</p>
+            <p>It sounds like the lack of real‑time visibility across those sites and delays in incident reporting are causing challenges.</p>
+            <p>I’d love to learn more about how you’re handling those issues and explore ways to improve the flow.</p>
+            <p>Would you be open to a brief call next week to discuss your current process?</p>
+            <p>Mira</p>
+        </div>
+
+        <div class="email-card">
+            <div class="email-number">Client 3</div>
+            <p>Hello,</p>
+            <p>I understand that we have limited information about your organization so far.</p>
+            <p>Could you share which industry your company operates in?</p>
+            <p>I’d also like to learn about the key challenges you’re currently facing.</p>
+            <p>Knowing more about your goals will help us focus on the areas that matter most to you.</p>
+            <p>Would you be open to a brief 15‑minute call next week to discuss your priorities?</p>
+            <p>Mira</p>
+        </div>
+        </div>
+
+        <h2 class="section-title">Updated version: data may be outdated</h2>
+        <div class="emails-list">
+                    <div class="email-card">
+            <div class="email-number">Client 1</div>
+            <p>Sophie,</p>
+            <p>Last I heard, your team was using Excel and paper-based patient records to manage patient data.</p>
+            <p>Last I heard, you were hoping to have a solution in place before your Q3 audit.</p>
+            <p>The manual workload and lack of a centralized system must be putting pressure on your operations.</p>
+            <p>Has anything changed in your approach or timeline since we last spoke?</p>
+            <p>Would you be open to a brief call next week to explore how we could address these challenges?</p>
+            <p>Mira</p>
+        </div>
+
+        <div class="email-card">
+            <div class="email-number">Client 2</div>
+            <p>Marcus,</p>
+            <p>Last I heard, BuildRight was managing daily schedules with printed sheets and WhatsApp groups across 12 active sites.</p>
+            <p>I know that limited real‑time visibility can cause delays in incident reporting and affect project timelines.</p>
+            <p>Have you introduced any new tools or processes for site communication since then?</p>
+            <p>I’d love to hear more about your current challenges and explore how we might help.</p>
+            <p>Would a quick 15‑minute call next week work for you?</p>
+            <p>Mira</p>
+        </div>
+
+        <div class="email-card">
+            <div class="email-number">Client 3</div>
+            <p>Hello,</p>
+            <p>I realize I have limited information about your organization at the moment.</p>
+            <p>As far as I know, we haven’t yet discussed the tools you’re currently using or the challenges you’re facing.</p>
+            <p>Could you share what your top priorities are right now?</p>
+            <p>I’d be happy to set up a brief call to explore how we might help address those needs.</p>
+            <p>Let me know a convenient time for you.</p>
+            <p>Mira</p>
+        </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>Agentic 3x0 &mdash; Feed the Machine &mdash; Discovery Piscine AI</p>
+    </footer>
+
+    <script>
+        const list = document.querySelector(".emails-list");
+        if (list && list.children.length === 0) {
+            list.innerHTML = '<p class="empty-state">Run outreach.py to see outreach emails here.</p>';
+        }
+    </script>
+</body>
+</html>

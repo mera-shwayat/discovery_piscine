@@ -28,7 +28,10 @@ I chose Mira's persona description because it states her voice (witty, honest, c
 **How the style reference changed the output (2 sentences):**
 The posting keeps the four fixed fields, but it opens with a curious question and an energetic title instead of a plain description of the role. The structure did not change, so the style reference adds voice inside the fields without breaking them.
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> 667227b (add)
 ---
 
 ## Publish It
@@ -39,4 +42,8 @@ I was surprised that the AI did not follow my instruction about the field names 
 **3 tips for consistent content across different inputs:**
 1. Fix the structure with named fields, an exact order and length limits, so every brief gets the same layout.
 2. Say clearly what is forbidden (inventing facts, Markdown) and what to do when information is missing.
+<<<<<<< HEAD
 3. For a language version, write the exact field names and words to keep, instead of describing them, because the AI is not consistent when you leave it open.
+=======
+3. For a language version, write the exact field names and words to keep, instead of describing them, because the AI is not consistent when you leave it open.
+>>>>>>> 667227b (add)

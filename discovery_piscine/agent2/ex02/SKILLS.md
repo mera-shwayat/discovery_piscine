@@ -26,4 +26,8 @@ The structure and length limit should take priority over style, because a postin
 I chose Mira's persona description because it states her voice (witty, honest, curious) and her habit of asking what something really feels like, which gives the AI a concrete voice to copy.
 
 **How the style reference changed the output (2 sentences):**
+<<<<<<< HEAD
 The posting keeps the four fixed fields, but it opens with a curious question and an energetic title instead of a plain description of the role. The structure did not change, so the style reference adds voice inside the fields without breaking them.
+=======
+The posting keeps the four fixed fields, but it opens with a curious question and an energetic title instead of a plain description of the role. The structure did not change, so the style reference adds voice inside the fields without breaking them.
+>>>>>>> 667227b (add)

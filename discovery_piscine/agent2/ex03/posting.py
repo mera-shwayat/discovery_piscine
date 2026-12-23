@@ -39,6 +39,7 @@ MAX_TOKENS     = 2200
 
 # Language of the second version of every posting (change it to any language you read well)
 LANGUAGE       = "French"
+LANGUAGE_FIELDS = "TITRE, À PROPOS DE NOUS, EXIGENCES, POSTULER"   # the 4 field names in that language, in order
 
 SCRIPT_DIR            = os.path.dirname(os.path.abspath(__file__))
 HTML_OUTPUT_FILE      = os.path.join(SCRIPT_DIR, "index.html")
@@ -333,8 +334,10 @@ APPLY: [one closing sentence that gives the reader a reason to act now]
 
 Rules:
 - Use only information found in the job brief. Never invent names, numbers, salaries or benefits.
+- Never invent company details such as its size, market, clients, funding or reputation. ABOUT US may only use facts from the brief.
 - If a piece of information is missing from the brief, leave it out. Do not guess.
 - Write plain text only. Never use Markdown, bold or asterisks.
+- Every field must be filled. Never leave a field empty.
 - Never add anything outside these four fields.
 
 Instruction hierarchy: when style and structure conflict, structure always wins.
@@ -376,7 +379,9 @@ if __name__ == "__main__":
     # Language version: same rules, same voice, written in another language
     language_system_prompt = (
         full_system_prompt
-        + f"\n\nLanguage: write the whole posting in {LANGUAGE}, including the field names."
+        + f"\n\nLanguage: write the whole posting in {LANGUAGE}. Use exactly these four field names, in this order: {LANGUAGE_FIELDS}."
+        + " Keep the words \"Nice to have:\" in English. Do not leave a blank line between fields."
+        + f" Write only the content in {LANGUAGE}."
         + " Keep the same structure, the same limits and the same voice."
         + " Adapt expressions naturally instead of translating word for word."
     )

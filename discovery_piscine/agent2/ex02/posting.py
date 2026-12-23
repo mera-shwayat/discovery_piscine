@@ -330,8 +330,10 @@ APPLY: [one closing sentence that gives the reader a reason to act now]
 
 Rules:
 - Use only information found in the job brief. Never invent names, numbers, salaries or benefits.
+- Never invent company details such as its size, market, clients, funding or reputation. ABOUT US may only use facts from the brief.
 - If a piece of information is missing from the brief, leave it out. Do not guess.
 - Write plain text only. Never use Markdown, bold or asterisks.
+- Every field must be filled. Never leave a field empty.
 - Never add anything outside these four fields.
 
 Instruction hierarchy: when style and structure conflict, structure always wins.
