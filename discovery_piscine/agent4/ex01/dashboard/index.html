@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My AI Toolkit</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ============================================================
+         This is the base structure of your personal dashboard.
+         You will ask your AI to redesign and populate this page
+         in Exercise 03. The placeholders below will be replaced
+         by your tool outputs when you run tool_01.py and tool_02.py.
+    ============================================================ -->
+
+    <header class="site-header">
+        <div class="header-inner">
+            <p class="your-name">[Your name here]</p>
+            <h1 class="dashboard-title">My AI Toolkit</h1>
+            <p class="tagline">[One sentence describing what your toolkit does for you]</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- SKILLS.md Collection -->
+        <section class="skills-section">
+            <h2 class="section-title">My SKILLS.md Collection</h2>
+            <div class="skills-grid">
+                <div class="skill-tag">Journalist</div>
+                <div class="skill-tag">HR Recruiter</div>
+                <div class="skill-tag">Communications</div>
+                <div class="skill-tag">Sales</div>
+                <div class="skill-tag">[Your task 1]</div>
+                <div class="skill-tag">[Your task 2]</div>
+            </div>
+        </section>
+
+        <!-- Tool Cards -->
+        <section class="tools-section">
+            <h2 class="section-title">My Tools</h2>
+            <div class="tools-grid">
+
+                <div class="tool-card" id="tool-01">
+                    <div class="tool-header">
+                        <span class="tool-number">Tool 01</span>
+                        <h3 class="tool-name">[Your tool 1 name]</h3>
+                    </div>
+                    <p class="tool-description">[Short description of what this tool does]</p>
+                    <div class="tool-output">
+                        <!-- TOOL_01_OUTPUT_START -->
+        <p>GOAL: Build a combined dashboard that runs both personal tools, shows their outputs, and document the process.</p>
+
+        <p>STEPS:</p>
+        <p>1. In the folder ex03/ copy the following files:</p>
+        <p>* tool_01.py from ex01/</p>
+        <p>* tool_02.py from ex02/</p>
+        <p>* task_01.md and task_02.md</p>
+        <p>* If a .env file is outside the project, copy it into ex03/</p>
+        <p>2. Open an AI chat in your browser and ask it to generate a complete dashboard:</p>
+        <p>* Create dashboard/index.html and a matching style.css</p>
+        <p>* Include your name and a one‑sentence tagline</p>
+        <p>* Add a SKILLS.md collection listing all files built this week (journalist, HR, communications, sales, and the two personal tools) with one‑line descriptions</p>
+        <p>* Provide two tool cards, each with the tool name, short description, and placeholders marked TOOL_01_OUTPUT_START / TOOL_01_OUTPUT_END and TOOL_02_OUTPUT_START / TOOL_02_OUTPUT_END</p>
+        <p>* Specify layout, colors, and overall feel in the prompt</p>
+        <p>3. Use the AI to modify tool_01.py and tool_02.py so that when each script runs it:</p>
+        <p>* Finds its respective comment markers in dashboard/index.html</p>
+        <p>* Replaces the content between the markers with the script’s output</p>
+        <p>* Save the updated scripts in ex03/</p>
+        <p>4. Run tool_01.py and tool_02.py (one after the other). Then open dashboard/index.html in a browser to confirm the outputs appear in the correct cards.</p>
+        <p>5. Edit one of the task SKILLS.md files and add a new section titled “## Dashboard” that contains:</p>
+        <p>* The exact prompt you used to generate the dashboard design</p>
+        <p>* A reflection of 5 to 8 sentences describing what you built, any surprises, and how you plan to use the tools later</p>
+
+        <p>FILES: tool_01.py, tool_02.py, dashboard/, task_01.md, task_02.md</p>
+
+        <p>WATCH OUT:</p>
+        <p>- - Both tools must run correctly before the peer‑evaluation.</p>
+        <p>- - Open dashboard/index.html “cold” after running the scripts and verify everything displays as expected.</p>
+        <p>- - The HTML comment markers (TOOL_01_OUTPUT_START, TOOL_01_OUTPUT_END, TOOL_02_OUTPUT_START, TOOL_02_OUTPUT_END) must be present; without them the tools cannot locate where to inject output.</p>
+        <!-- TOOL_01_OUTPUT_END -->
+                    </div>
+                </div>
+
+                <div class="tool-card" id="tool-02">
+                    <div class="tool-header">
+                        <span class="tool-number">Tool 02</span>
+                        <h3 class="tool-name">[Your tool 2 name]</h3>
+                    </div>
+                    <p class="tool-description">[Short description of what this tool does]</p>
+                    <div class="tool-output">
+                        <!-- TOOL_02_OUTPUT_START -->
+                        <p class="empty-state">Run tool_02.py to see output here.</p>
+                        <!-- TOOL_02_OUTPUT_END -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <p>Agentic 4x0 &mdash; Make It Yours &mdash; Discovery Piscine AI</p>
+    </footer>
+
+</body>
+</html>
