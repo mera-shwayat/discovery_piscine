@@ -73,7 +73,7 @@ Keep from tool_01.py without changes: the model, MAX_TOKENS, load_env, get_api_k
 ```
 
 **How this prompt differed from the one you wrote in Exercise 01 and why:**
-The first prompt described the output only by its field names, and the tool skipped required details. In the second prompt I gave the exact format of a plan line, added a full example, and said that every task must appear once. I also described what to do with a wrong time or an empty list, and asked for a check in Python, because AI models make mistakes with times. The tool gave a correct plan on its first complete run.
+The first prompt described the output only by its field names, and the tool skipped required details. In the second prompt I gave the exact format of a plan line, added a full example, and said that every task must appear once. I also described what to do with a wrong time or an empty list, and asked for a check in Python, because AI models make mistakes with times. On its first complete run, the tool gave a plan with no time mistakes, but it did not follow the "shortest task first" rule everywhere.
 
 **How this tool complements the first one in your daily life (2 sentences):**
 The first tool tells me what a project asks for, and this one tells me when to do it. I can turn the steps from Subject to Steps into tasks with minutes, and get a plan that fits the hours I have.
