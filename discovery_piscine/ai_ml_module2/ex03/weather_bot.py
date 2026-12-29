@@ -2,17 +2,14 @@
 import openmeteo_requests
 import requests
 
-# If the question has one of these words, it is about the weather
 WEATHER_WORDS = {
     "weather", "temperature", "humidity", "humid", "cloud", "clouds", "cloudy",
     "wind", "windy", "sky", "hot", "cold", "warm", "sunny", "rain", "raining",
     "rainy", "snow", "snowing", "forecast", "degrees",
 }
 
-# Words that can come just before a place name
 PLACE_WORDS = {"in", "at", "for", "of", "near"}
 
-# Common words that are never part of the place name
 OTHER_WORDS = {
     "a", "an", "the", "is", "are", "it", "be", "will", "do", "does", "can",
     "could", "would", "you", "i", "me", "my", "we", "tell", "give", "show",
@@ -26,10 +23,8 @@ STOP_WORDS = WEATHER_WORDS | PLACE_WORDS | OTHER_WORDS
 
 
 def split_words(question):
-    # Put spaces around , ? ! ; so they become separate words
     for sign in ",?!;":
         question = question.replace(sign, f" {sign} ")
-    # Remove the dot at the end of a sentence, and use only one kind of '
     return question.replace("’", "'").strip().rstrip(".").split()
 
 
@@ -38,7 +33,6 @@ def is_weather_question(words):
 
 
 def find_location(words):
-    # 1) Look for a place after "in", "for"... starting from the end
     for i in range(len(words) - 1, -1, -1):
         if words[i].lower() in PLACE_WORDS:
             place = []
@@ -51,13 +45,11 @@ def find_location(words):
             if place:
                 return " ".join(place)
 
-    # 2) No "in": keep the words we do not know (example: "Paris weather")
     place = [w for w in words if w.lower() not in STOP_WORDS and w not in ",?!;"]
     return " ".join(place)
 
 
 def get_city(location):
-    # Same as ex02: turn the place name into latitude and longitude
     geo_url = "https://geocoding-api.open-meteo.com/v1/search"
     geo_params = {"name": location, "count": 1}
     answer = requests.get(geo_url, params=geo_params, timeout=10)
@@ -69,7 +61,6 @@ def get_city(location):
 
 
 def get_weather(latitude, longitude):
-    # Same as ex01: ask for the current weather
     url = "https://api.open-meteo.com/v1/forecast"
     params = {
         "latitude": latitude,
