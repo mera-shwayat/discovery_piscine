@@ -1,9 +1,12 @@
 import subprocess
 import random
+from pathlib import Path
+
+BINARY = Path(__file__).resolve().parent / "cellular"
 
 
 def evaluate(freqs):
-    data = subprocess.run(["./cellular", str(freqs[0]), str(freqs[1]), str(freqs[2]), str(freqs[3])],
+    data = subprocess.run([str(BINARY), str(freqs[0]), str(freqs[1]), str(freqs[2]), str(freqs[3])],
                           capture_output=True, text=True)
     lines = data.stdout.splitlines()
     score = []
@@ -94,6 +97,9 @@ rate = ask("Mutation rate", 0.2, float)
 strength = ask("Mutation strength", 0.5, float)
 keep = max(2, size // 5)
 
-best_answer = run(size, generations, keep, rate, strength)
-print("Best settings:", best_answer)
-print("Quality:", evaluate(best_answer))
+try:
+    best_answer = run(size, generations, keep, rate, strength)
+    print("Best settings:", best_answer)
+    print("Quality:", evaluate(best_answer))
+except OSError as error:
+    print("Error: could not run cellular:", error)
